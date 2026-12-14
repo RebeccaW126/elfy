@@ -49,10 +49,21 @@
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 1.15rem; overflow: hidden; min-width: 0; }
     .screen { display: grid; place-items: center; aspect-ratio: 1600 / 1000; position: relative; background: #100e0d; }
     .screen video, .screen .poster { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; }
-    .screen .poster { object-fit: cover; }
+    .screen .poster { object-fit: cover; z-index: 1; }
+    .waiting-label {
+      display: none;
+      padding: .5rem .9rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .start[aria-busy="true"] .play-mark { display: none; }
+    .start[aria-busy="true"] .waiting-label { display: block; }
     .start {
       position: absolute;
       inset: 0;
+      z-index: 2;
       border: 0;
       padding: 0;
       background: #1c120b30;
@@ -104,10 +115,11 @@
     <div class="videos">
       <section class="card" aria-labelledby="cases-title">
         <div class="screen">
-          <img class="poster" src="media/cases.jpg" alt="">
-          <video controls playsinline preload="none" hidden aria-labelledby="cases-title" data-src="media/cases.mp4"></video>
+          <img class="poster" src="media/cases-poster.webp" alt="" decoding="async">
+          <video controls playsinline preload="metadata" hidden aria-labelledby="cases-title" src="media/cases-fast.mp4"></video>
           <button class="start" type="button" aria-label="播放场景演示">
             <span class="play-mark" aria-hidden="true"><span class="triangle"></span></span>
+            <span class="waiting-label" role="status">正在加载视频…</span>
           </button>
         </div>
         <div class="caption">
@@ -121,10 +133,11 @@
       </section>
       <section class="card" aria-labelledby="main-title">
         <div class="screen">
-          <img class="poster" src="media/main.jpg" alt="">
-          <video controls playsinline preload="none" hidden aria-labelledby="main-title" data-src="media/main.mp4"></video>
+          <img class="poster" src="media/main-poster.webp" alt="" decoding="async">
+          <video controls playsinline preload="metadata" hidden aria-labelledby="main-title" src="media/main-fast.mp4"></video>
           <button class="start" type="button" aria-label="播放产品体验主流程">
             <span class="play-mark" aria-hidden="true"><span class="triangle"></span></span>
+            <span class="waiting-label" role="status">正在加载视频…</span>
           </button>
         </div>
         <div class="caption">
@@ -143,33 +156,45 @@
     const players = [...document.querySelectorAll('video')];
 
     document.querySelectorAll('.start').forEach(button => {
-      const video = button.parentElement.querySelector('video');
-      const poster = button.parentElement.querySelector('.poster');
+      const screen = button.parentElement;
+      const video = screen.querySelector('video');
+      const poster = screen.querySelector('.poster');
       const feedback = button.closest('.card').querySelector('.feedback');
       const showFeedback = message => {
         feedback.textContent = message;
         feedback.hidden = false;
       };
+      const clearLoading = () => button.removeAttribute('aria-busy');
+
       video.addEventListener('error', () => {
-        showFeedback('视频无法播放，可稍后重试，或下载离线版观看。');
+        clearLoading();
+        showFeedback('视频暂时无法播放，可以重试或下载离线版。');
       });
+      video.addEventListener('pause', clearLoading);
       video.addEventListener('play', () => {
+        if (video.paused) return;
         players.filter(player => player !== video).forEach(player => player.pause());
+      });
+      video.addEventListener('playing', () => {
+        const moveFocus = document.activeElement === button;
+        poster.hidden = true;
+        button.hidden = true;
+        clearLoading();
         feedback.hidden = true;
+        if (moveFocus) video.focus({ preventScroll: true });
       });
       button.addEventListener('click', () => {
-        try {
-          video.src = video.dataset.src;
-          video.hidden = false;
-          poster.hidden = true;
-          button.hidden = true;
-          video.focus();
-          video.play().catch(() => {
-            if (!video.error) showFeedback('请点击播放器里的播放按钮。');
-          });
-        } catch {
-          showFeedback('视频加载失败，请刷新页面后重试。');
-        }
+        if (button.getAttribute('aria-busy') === 'true') return;
+        if (video.error) video.load();
+        feedback.hidden = true;
+        button.setAttribute('aria-busy', 'true');
+        video.hidden = false;
+        video.play().catch(error => {
+          clearLoading();
+          if (error.name !== 'AbortError' && !video.error) {
+            showFeedback('视频未能开始播放，请再试一次。');
+          }
+        });
       });
     });
   </script>
