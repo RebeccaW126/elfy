@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Elfy 产品演示下载</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif; }
+    body { margin: 0; color: #faf4ed; background: #171310; }
+    main { max-width: 34rem; margin: 0 auto; padding: clamp(3rem, 12vw, 7rem) 1.5rem; }
+    h1 { font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; margin: 0 0 1rem; }
+    p { color: #d0c1b6; margin: 0 0 1.5rem; }
+    a { display: inline-block; padding: .7rem 1.1rem; border-radius: .5rem; color: #25190f; background: #f5cfa8; text-decoration: none; font-weight: 650; }
+    a:focus-visible { outline: 2px solid #f5cfa8; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Elfy 产品演示</h1>
+    <p>下载后用浏览器打开，即可离线播放两段演示视频。</p>
+    <a id="download" href="https://github.com/RebeccaW126/elfy/releases/download/1/elfy.html">下载 HTML（26 MB）</a>
+  </main>
+  <script>window.location.replace(document.getElementById('download').href);</script>
+</body>
+</html>
