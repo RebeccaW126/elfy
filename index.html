@@ -3,24 +3,175 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="no-referrer">
-  <title>Elfy 产品演示下载</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self';; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+  <meta name="description" content="Elfy 的产品体验主流程与七个使用场景。">
+  <title>Elfy 产品演示</title>
   <style>
-    :root { color-scheme: dark; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif; }
-    body { margin: 0; color: #faf4ed; background: #171310; }
-    main { max-width: 34rem; margin: 0 auto; padding: clamp(3rem, 12vw, 7rem) 1.5rem; }
-    h1 { font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; margin: 0 0 1rem; }
-    p { color: #d0c1b6; margin: 0 0 1.5rem; }
-    a { display: inline-block; padding: .7rem 1.1rem; border-radius: .5rem; color: #25190f; background: #f5cfa8; text-decoration: none; font-weight: 650; }
-    a:focus-visible { outline: 2px solid #f5cfa8; outline-offset: 4px; }
+    :root {
+      color-scheme: dark;
+      --background: #141311;
+      --surface: #211d19;
+      --border: #413930;
+      --text: #f8f1e9;
+      --muted: #caBcaf;
+      --accent: #f4cda4;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(ellipse at 12% 0%, #302219 0%, transparent 45%), var(--background);
+    }
+    main { width: min(100% - 3rem, 1160px); margin: auto; padding: clamp(2.75rem, 7vw, 6rem) 0; }
+    header {
+      margin-bottom: clamp(1.75rem, 4vw, 3.5rem);
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem 2rem;
+    }
+    .download {
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: .65rem;
+      padding: .6rem .95rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .download:hover { background: var(--surface); }
+    .download:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    h1 { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.05; letter-spacing: -.05em; margin: 0; }
+    header p { margin: 1rem 0 0; font-size: clamp(1rem, 2vw, 1.25rem); color: var(--muted); }
+    .videos { display: grid; gap: 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 1.15rem; overflow: hidden; min-width: 0; }
+    .screen { display: grid; place-items: center; aspect-ratio: 1600 / 1000; position: relative; background: #100e0d; }
+    .screen video, .screen .poster { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; }
+    .screen .poster { object-fit: cover; }
+    .start {
+      position: absolute;
+      inset: 0;
+      border: 0;
+      padding: 0;
+      background: #1c120b30;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .start:hover { background: #1c120b52; }
+    .start:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; }
+    .play-mark {
+      width: 3.75rem;
+      height: 3.75rem;
+      background: var(--accent);
+      color: #302015;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 .25rem 1.25rem #0906046b;
+    }
+    .triangle {
+      width: 0;
+      height: 0;
+      margin-inline-start: .17rem;
+      border-block: .59rem solid transparent;
+      border-inline-start: .91rem solid currentColor;
+    }
+    .caption { padding: 1.25rem 1.4rem 1.4rem; }
+    .title-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem; justify-content: space-between; }
+    h2 { margin: 0; font-size: clamp(1.18rem, 2vw, 1.45rem); letter-spacing: -.018em; }
+    .duration { font-variant-numeric: tabular-nums; color: var(--accent); font-size: .95rem; }
+    .caption p { margin: .55rem 0 0; line-height: 1.5; color: var(--muted); }
+    .caption .feedback { color: var(--accent); }
+    [hidden] { display: none !important; }
+    @media (max-width: 670px) {
+      main { width: min(100% - 2rem, 1160px); }
+      .videos { grid-template-columns: 1fr; gap: 1.1rem; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>Elfy 产品演示</h1>
-    <p>下载后用浏览器打开，即可离线播放两段演示视频。</p>
-    <a id="download" href="https://github.com/RebeccaW126/elfy/releases/download/1/elfy.html">下载 HTML（26 MB）</a>
+    <header>
+      <div>
+        <h1>Elfy 产品演示</h1>
+        <p>面向游戏玩家的桌面个人助理</p>
+      </div>
+      <a class="download" href="https://github.com/RebeccaW126/elfy/releases/download/1/elfy.html">下载离线版</a>
+    </header>
+    <div class="videos">
+      <section class="card" aria-labelledby="cases-title">
+        <div class="screen">
+          <img class="poster" src="media/cases.jpg" alt="">
+          <video controls playsinline preload="none" hidden aria-labelledby="cases-title" data-src="media/cases.mp4"></video>
+          <button class="start" type="button" aria-label="播放场景演示">
+            <span class="play-mark" aria-hidden="true"><span class="triangle"></span></span>
+          </button>
+        </div>
+        <div class="caption">
+          <div class="title-row">
+            <h2 id="cases-title">场景演示</h2>
+            <span class="duration">1:47</span>
+          </div>
+          <p>桌宠创作、游戏内辅助等七个使用场景。</p>
+          <p class="feedback" role="status" hidden></p>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="main-title">
+        <div class="screen">
+          <img class="poster" src="media/main.jpg" alt="">
+          <video controls playsinline preload="none" hidden aria-labelledby="main-title" data-src="media/main.mp4"></video>
+          <button class="start" type="button" aria-label="播放产品体验主流程">
+            <span class="play-mark" aria-hidden="true"><span class="triangle"></span></span>
+          </button>
+        </div>
+        <div class="caption">
+          <div class="title-row">
+            <h2 id="main-title">产品体验主流程</h2>
+            <span class="duration">3:56</span>
+          </div>
+          <p>从首次设置到桌面语音、工作台与世界画布。</p>
+          <p class="feedback" role="status" hidden></p>
+        </div>
+      </section>
+    </div>
   </main>
-  <script>window.location.replace(document.getElementById('download').href);</script>
+  <noscript><p>请启用浏览器的 JavaScript 播放内嵌视频。</p></noscript>
+  <script>
+    const players = [...document.querySelectorAll('video')];
+
+    document.querySelectorAll('.start').forEach(button => {
+      const video = button.parentElement.querySelector('video');
+      const poster = button.parentElement.querySelector('.poster');
+      const feedback = button.closest('.card').querySelector('.feedback');
+      const showFeedback = message => {
+        feedback.textContent = message;
+        feedback.hidden = false;
+      };
+      video.addEventListener('error', () => {
+        showFeedback('视频无法播放，可稍后重试，或下载离线版观看。');
+      });
+      video.addEventListener('play', () => {
+        players.filter(player => player !== video).forEach(player => player.pause());
+        feedback.hidden = true;
+      });
+      button.addEventListener('click', () => {
+        try {
+          video.src = video.dataset.src;
+          video.hidden = false;
+          poster.hidden = true;
+          button.hidden = true;
+          video.focus();
+          video.play().catch(() => {
+            if (!video.error) showFeedback('请点击播放器里的播放按钮。');
+          });
+        } catch {
+          showFeedback('视频加载失败，请刷新页面后重试。');
+        }
+      });
+    });
+  </script>
 </body>
 </html>
